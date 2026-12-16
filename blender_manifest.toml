@@ -1,0 +1,38 @@
+schema_version = "1.0.0"
+
+id = "singleview"
+version = "0.1.0"
+name = "SingleView"
+tagline = "Match Blender camera to photo with MoGe-2 geometry"
+maintainer = "RUben <Begalov@gmail.com>"
+type = "add-on"
+
+blender_version_min = "4.3.0"
+
+license = [
+  "SPDX:MIT",
+]
+
+[permissions]
+network = "Download the MoGe-2 runtime and model weights when missing"
+files = "Read images and write depth maps and camera JSON from disk"
+
+[build]
+# The build defaults (__pycache__/, /.git/, /*.zip - a custom list REPLACES
+# them) plus the repo / platform-listing assets the runtime zip does not
+# need: icon.svg, the splash WIP (splash.blend + renders + backups),
+# DESCRIPTION.md and .gitignore belong to the repo / listing, not the
+# package.
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/.gitignore",
+  "/.gitattributes",
+  "/.github/",
+  "/tests/",
+  "/*.zip",
+  "/*.svg",
+  "/*.blend",
+  "/splash*",
+  "/DESCRIPTION.md",
+]

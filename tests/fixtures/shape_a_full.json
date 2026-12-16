@@ -1,0 +1,15 @@
+{
+  "image_file": "view_0003.png",
+  "camera": {
+    "location": [2.15, -1.83, 1.72],
+    "rotation_euler": [1.24, 0.05, -2.31],
+    "focal_length_mm": 42.5,
+    "sensor_width_mm": 36.0,
+    "shift_x": 0.02,
+    "shift_y": -0.05
+  },
+  "render": {
+    "width": 1024,
+    "height": 1024
+  }
+}

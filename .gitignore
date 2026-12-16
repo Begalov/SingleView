@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Build artifact (blender --command extension build)
+*.zip

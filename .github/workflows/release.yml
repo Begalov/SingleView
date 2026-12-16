@@ -1,0 +1,45 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the extension zip (git archive + export-ignore)
+        run: |
+          set -eu
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          # Tests are shared in the repo but need a runtime venv + weights;
+          # there is no Blender on the runners, so they run LOCALLY (see the
+          # README) - the release zip ships runtime files only.
+          # .gitattributes export-ignore (mirrors the manifest's
+          # paths_exclude_pattern) keeps tests/, .github/ and the listing
+          # assets (icon/splash/DESCRIPTION) out of the archive.
+          git archive --format=zip --prefix="singleview/" \
+            -o "dist/singleview_${VERSION}.zip" "$GITHUB_REF_NAME"
+          echo "ZIP=singleview_${VERSION}.zip" >> "$GITHUB_ENV"
+          unzip -l "dist/singleview_${VERSION}.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ZIP }}
+          path: dist/${{ env.ZIP }}
+
+      - name: Attach to GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "dist/singleview_${VERSION}.zip" \
+            --title "SingleView ${VERSION}" \
+            --notes "SingleView ${VERSION} - match Blender cameras to photos with MoGe-2 geometry. Install: Preferences > Get Extensions > Install from Disk." \
+            --latest
