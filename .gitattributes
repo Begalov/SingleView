@@ -1,0 +1,11 @@
+# Shipped-tree hygiene: `git archive` (the release workflow's zip) and
+# GitHub's zip downloads honor these. They mirror the manifest's
+# paths_exclude_pattern: the release ships runtime files only - tests,
+# CI, listing assets and caches stay out.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.github export-ignore
+/tests export-ignore
+/DESCRIPTION.md export-ignore
+/icon.svg export-ignore
+/splash* export-ignore

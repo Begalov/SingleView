@@ -1,0 +1,28 @@
+# SingleView runtime dependencies - for creating the venv BY HAND.
+#
+# The extension normally provisions this venv for you (Preferences >
+# "Install runtime"). Use this file when you create and populate the venv
+# yourself instead, then point the extension Preferences at it (Runtime venv)
+# and at your weights file (moge-2-vitl.pt, from
+# https://huggingface.co/microsoft/moge-2-vitl).
+#
+# Device-dependent part: torch/torchvision. Plain `pip install -r
+# requirements.txt` gets the default PyPI wheels (CPU on Windows, CUDA
+# bundled on Linux). Explicit choices:
+#   CPU only:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   CUDA 13:   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+#   (uv uses --torch-backend=cpu / --torch-backend=cu130 - what the
+#   extension's installer does)
+#
+# No version pins: the extension's installer also installs the latest.
+# Keep this file in sync with runtime.WORKER_DEPS.
+
+torch
+torchvision
+numpy
+opencv-python-headless
+huggingface-hub
+requests
+tqdm
+utils3d_moge @ git+https://github.com/EasternJournalist/utils3d-moge.git@62f09d58509485564e24d5d9f6aac9ee9ebc0c37
+git+https://github.com/microsoft/MoGe.git
